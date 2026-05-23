@@ -1,0 +1,513 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter</title>
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Poppins',sans-serif;
+            background: radial-gradient(circle at top, #ffd6e0, #ffb6c1, #ff8fab);
+            position: relative;
+        }
+
+            /* BACKGROUND GLOW */
+            body::before {
+                content: '';
+                position: absolute;
+                width: 500px;
+                height: 500px;
+                background: rgba(255,255,255,0.15);
+                border-radius: 50%;
+                filter: blur(120px);
+            }
+
+        /* FLOATING HEARTS */
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+            .hearts span {
+                position: absolute;
+                bottom: -50px;
+                color: rgba(255,255,255,0.7);
+                animation: floatHearts linear infinite;
+                font-size: 20px;
+            }
+
+                .hearts span:nth-child(1) {
+                    left: 10%;
+                    animation-duration: 8s;
+                }
+
+                .hearts span:nth-child(2) {
+                    left: 25%;
+                    animation-duration: 12s;
+                }
+
+                .hearts span:nth-child(3) {
+                    left: 50%;
+                    animation-duration: 9s;
+                }
+
+                .hearts span:nth-child(4) {
+                    left: 75%;
+                    animation-duration: 14s;
+                }
+
+                .hearts span:nth-child(5) {
+                    left: 90%;
+                    animation-duration: 10s;
+                }
+
+        @keyframes floatHearts {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+
+        /* CONTAINER */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* INTRO */
+        .intro {
+            margin-bottom: 25px;
+            color: white;
+            animation: fadeIn 2s ease;
+        }
+
+            .intro h2 {
+                font-family: 'Dancing Script',cursive;
+                font-size: 3rem;
+            }
+
+            .intro p {
+                margin-top: 5px;
+                opacity: 0.9;
+            }
+
+        /* WRAPPER */
+        .envelope-wrapper {
+            position: relative;
+            width: 350px;
+            height: 250px;
+            margin: auto;
+            /* IMPORTANT */
+            overflow: hidden;
+            transition: 1s;
+        }
+
+        /* SURAT */
+        .letter {
+            position: absolute;
+            width: 80%;
+            height: 320px;
+            background: white;
+            left: 10%;
+            /* FULL MASUK AMPLOP */
+            bottom: -300px;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 1s ease;
+            z-index: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+            /* SCROLLBAR */
+            .letter::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .letter::-webkit-scrollbar-track {
+                background: #ffe5ec;
+                border-radius: 10px;
+            }
+
+            .letter::-webkit-scrollbar-thumb {
+                background: #ff8fab;
+                border-radius: 10px;
+            }
+
+        /* PAS DIBUKA */
+        .open .letter {
+            bottom: -20px;
+            z-index: 5;
+            animation: floatLetter 2s ease-in-out infinite;
+        }
+
+        @keyframes floatLetter {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* ISI SURAT */
+        .text {
+            text-align: left;
+            color: #444;
+            font-size: 13px;
+            line-height: 1.7;
+            opacity: 0;
+            transition: 1s;
+        }
+
+        .open .text {
+            opacity: 1;
+        }
+
+        .text h1 {
+            text-align: center;
+            color: #e91e63;
+            font-family: 'Dancing Script',cursive;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .text h2 {
+            text-align: center;
+            color: #e91e63;
+            font-family: 'Dancing Script',cursive;
+            margin: 15px 0;
+            font-size: 2rem;
+        }
+
+        .date {
+            text-align: center;
+            color: gray;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 24px;
+            color: #e91e63;
+            font-family: 'Dancing Script',cursive;
+        }
+
+        /* PETUNJUK SCROLL */
+        .scroll-text {
+            text-align: center;
+            color: #ff8fab;
+            margin-top: 15px;
+            font-size: 12px;
+            animation: fadeScroll 1.5s infinite;
+        }
+
+        @keyframes fadeScroll {
+            0% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.3;
+            }
+        }
+
+        /* BADAN AMPLOP */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ffb3c6;
+            border-radius: 10px;
+            z-index: 3;
+        }
+
+        /* DEPAN AMPLOP */
+        .front {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 175px solid #ffc2d1;
+            border-right: 175px solid #ffc2d1;
+            border-top: 125px solid transparent;
+            border-bottom: 125px solid #ff8fab;
+            top: 0;
+            z-index: 4;
+        }
+
+            /* TUTUP AMPLOP */
+            .front::before {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 0;
+                border-left: 175px solid transparent;
+                border-right: 175px solid transparent;
+                border-top: 130px solid #ff6f91;
+                top: -125px;
+                left: -175px;
+                transform-origin: top;
+                transition: 1s ease;
+            }
+
+        /* BUKA TUTUP */
+        .open .front::before {
+            transform: rotateX(180deg);
+        }
+
+        /* GLOW */
+        .open {
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.7));
+        }
+
+        /* FOTO */
+        .photo {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 15px;
+            border: 3px solid #ff8fab;
+        }
+
+        /* BUTTON */
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0 5px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+            button:hover {
+                transform: scale(1.05);
+            }
+
+        .open-btn {
+            background: white;
+            color: #e91e63;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .close-btn {
+            background: #e91e63;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* FADE */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEARTS -->
+    <div class="hearts">
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+        <span>❤</span>
+    </div>
+
+    <div class="container">
+
+        <!-- INTRO -->
+        <div class="intro">
+            <h2>You Got A Letter 💌</h2>
+            <p>Someone left this for you</p>
+        </div>
+
+        <!-- AMPLOP -->
+        <div class="envelope-wrapper" id="envelopeWrapper">
+
+            <!-- SURAT -->
+            <div class="letter">
+
+                <div class="text">
+
+                    <!-- FOTO -->
+                    <img src="Love.jpg"
+                         class="photo">
+
+                    <h1>To Alma 🤍</h1>
+
+                    <p class="date" id="dateDisplay"></p>
+
+                    <p>
+                        Dear Alma,
+                    </p>
+
+                    <p>
+                        I'm really sorry for disappearing earlier.
+                        I know you're upset at me right now.
+                    </p>
+
+                    <p>
+                        I never meant to hurt you or make you feel ignored.
+                        I just felt overwhelmed and didn't know how to explain everything properly.
+                    </p>
+
+                    <h2>
+                        I will always love you 
+                    </h2>
+
+                    <p>
+                        Makasih ya udah selalu sabar sama aku.
+                        Dan makasih karena masih mau nerima aku sampai sekarang.
+                    </p>
+
+                    <p>
+                        Aku mungkin gak selalu sempurna,
+                        kadang juga bikin kamu kesel,
+                        tapi aku beneran sayang sama kamu.
+                    </p>
+
+                    <p>
+                        Semoga kita bisa terus bareng,
+                        lewatin semuanya pelan-pelan.
+                    </p>
+
+                    <p class="scroll-text">
+                        scroll down ↓
+                    </p>
+
+                    <div class="signature">
+                        Your Boyfriend
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BADAN AMPLOP -->
+            <div class="envelope"></div>
+
+            <!-- DEPAN AMPLOP -->
+            <div class="front"></div>
+
+        </div>
+
+        <!-- BUTTON -->
+        <div class="buttons">
+
+            <button class="open-btn" onclick="openLetter()">
+                Open Letter
+            </button>
+
+            <button class="close-btn" onclick="closeLetter()">
+                Close Letter
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MUSIC -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+
+        // DATE
+        const dateDisplay =
+            document.getElementById("dateDisplay");
+
+        const today = new Date();
+
+        dateDisplay.innerText =
+            today.toLocaleDateString("id-ID", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+
+        // OPEN LETTER
+        function openLetter() {
+
+            document
+                .getElementById("envelopeWrapper")
+                .classList.add("open");
+
+            document
+                .getElementById("bgMusic")
+                .play();
+        }
+
+
+        // CLOSE LETTER
+        function closeLetter() {
+
+            document
+                .getElementById("envelopeWrapper")
+                .classList.remove("open");
+
+            document
+                .getElementById("bgMusic")
+                .pause();
+        }
+
+    </script>
+
+</body>
+</html>

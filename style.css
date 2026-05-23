@@ -1,0 +1,177 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#ffd1dc,#ffc0cb);
+    font-family: 'Poppins',sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+}
+
+/* WRAPPER */
+.envelope-wrapper {
+    position: relative;
+    width: 350px;
+    height: 250px;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* SURAT */
+.letter {
+    position: absolute;
+    width: 80%;
+    /* tinggi surat lebih besar */
+    height: 320px;
+    background: white;
+    left: 10%;
+    bottom: -320px;
+    border-radius: 12px;
+    padding: 20px;
+    transition: 1s ease;
+    z-index: 1;
+    /* aktifin scroll */
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    scroll-behavior: smooth;
+}
+
+/* isi teks */
+.text {
+    text-align: left;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+}
+
+    .text h1 {
+        font-family: 'Dancing Script',cursive;
+        text-align: center;
+        color: #e91e63;
+        margin-bottom: 10px;
+    }
+
+    .text h2 {
+        font-family: 'Dancing Script',cursive;
+        text-align: center;
+        color: #e91e63;
+        margin: 15px 0;
+    }
+
+.date {
+    text-align: center;
+    color: gray;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 15px;
+    font-family: 'Dancing Script',cursive;
+    font-size: 24px;
+    color: #e91e63;
+}
+
+/* badan amplop */
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ffb3c6;
+    border-radius: 10px;
+    z-index: 3;
+}
+
+/* depan amplop */
+.front {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 175px solid #ffc2d1;
+    border-right: 175px solid #ffc2d1;
+    border-top: 125px solid transparent;
+    border-bottom: 125px solid #ff8fab;
+    top: 0;
+    z-index: 4;
+}
+
+    /* tutup amplop */
+    .front::before {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-left: 175px solid transparent;
+        border-right: 175px solid transparent;
+        border-top: 130px solid #ff6f91;
+        top: -125px;
+        left: -175px;
+        transform-origin: top;
+        transition: 1s;
+    }
+
+/* saat dibuka */
+.open .letter {
+    bottom: 20px;
+    z-index: 5;
+    animation: floatLetter 2s ease-in-out infinite;
+}
+
+.open .front::before {
+    transform: rotateX(180deg);
+}
+
+/* tombol */
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 0 5px;
+    transition: 0.3s;
+}
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+.open-btn {
+    background: white;
+    color: #e91e63;
+}
+
+.close-btn {
+    background: #e91e63;
+    color: white;
+}
+
+.letter::-webkit-scrollbar {
+    width: 6px;
+}
+
+.letter::-webkit-scrollbar-track {
+    background: #ffe5ec;
+    border-radius: 10px;
+}
+
+.letter::-webkit-scrollbar-thumb {
+    background: #ff8fab;
+    border-radius: 10px;
+}
